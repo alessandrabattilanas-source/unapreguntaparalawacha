@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Una pregunta importante</title>
+
+  <style>
+    :root {
+      --bg:#0b0b10;
+      --card:#141420;
+      --txt:#f2f2f6;
+      --muted:#b8b8c7;
+      --yes:#32d583;
+      --no:#ff4d4f;
+    }
+
+    *{
+      box-sizing:border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body{
+      margin:0;
+      background:radial-gradient(1200px 600px at 50% -10%, #202044, var(--bg));
+      color:var(--txt);
+    }
+
+    .wrap{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .card{
+      width:min(720px, 100%);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:22px;
+      padding:28px;
+      box-shadow:0 30px 80px rgba(0,0,0,.45);
+    }
+
+    h1{
+      margin:0 0 16px;
+      font-size:28px;
+    }
+
+    p{
+      margin:10px 0;
+      color:var(--muted);
+      line-height:1.6;
+    }
+
+    .counter{
+      margin:20px 0;
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:12px;
+    }
+
+    .box{
+      background:rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:16px;
+      padding:14px;
+      text-align:center;
+    }
+
+    .num{
+      font-size:26px;
+      font-weight:700;
+      color:var(--txt);
+    }
+
+    .lab{
+      font-size:11px;
+      letter-spacing:.12em;
+      color:var(--muted);
+      margin-top:6px;
+      text-transform:uppercase;
+    }
+
+    .q{
+      margin-top:18px;
+      padding:18px;
+      border-radius:16px;
+      background:rgba(0,0,0,.20);
+      border:1px dashed rgba(255,255,255,.18);
+    }
+
+    .btns{
+      margin-top:16px;
+      display:flex;
+      gap:12px;
+      position:relative;
+      min-height:56px;
+    }
+
+    button{
+      border:0;
+      border-radius:14px;
+      padding:14px 18px;
+      font-size:16px;
+      font-weight:800;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .yes{
+      background:var(--yes);
+      color:#062314;
+    }
+
+    .no{
+      background:var(--no);
+      color:#2a0506;
+      position:relative;
+    }
+
+    .result{
+      margin-top:16px;
+      padding:14px;
+      border-radius:16px;
+      background:rgba(50,213,131,.14);
+      border:1px solid rgba(50,213,131,.35);
+    }
+
+    .hidden{
+      display:none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="wrap">
+  <div class="card">
+
+    <h1>Una pregunta importante 🥺</h1>
+
+    <p id="line1">
+      Hace <b id="days">0</b> días, una ✈️ y una 📱 decidieron unir sus destinos.
+    </p>
+
+    <p>
+      Y decidieron quererse… y querer a otros pequeños integrantes 🐾😺😺
+    </p>
+
+    <div class="counter">
+      <div class="box"><div class="num" id="d">0</div><div class="lab">Días</div></div>
+      <div class="box"><div class="num" id="h">00</div><div class="lab">Horas</div></div>
+      <div class="box"><div class="num" id="m">00</div><div class="lab">Minutos</div></div>
+      <div class="box"><div class="num" id="s">00</div><div class="lab">Segundos</div></div>
+    </div>
+
+    <div class="q">
+      <b>😿 ¿Quieres ser mi San Valentín? 💘</b>
+
+      <div class="btns" id="btnArea">
+        <button class="yes" id="btnYes">😺 Sí</button>
+        <button class="no" id="btnNo">😿 No</button>
+      </div>
+
+      <div class="result hidden" id="result">
+        😻 SÍÍÍ 💚  
+        <div style="margin-top:8px">
+          Sabía que ibas a decir que sí. Te debo una cita y muchos mimos 🐾
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+const START = "2022-11-01T04:00:00-05:00";
+
+const $ = (id) => document.getElementById(id);
+const pad = (n) => String(n).padStart(2, "0");
+
+function render(){
+  const start = new Date(START);
+  const now = new Date();
+  let diff = Math.max(0, now - start);
+
+  const days = Math.floor(diff / (1000*60*60*24));
+  diff -= days * (1000*60*60*24);
+  const hours = Math.floor(diff / (1000*60*60));
+  diff -= hours * (1000*60*60);
+  const mins = Math.floor(diff / (1000*60));
+  diff -= mins * (1000*60);
+  const secs = Math.floor(diff / 1000);
+
+  $("days").textContent = days;
+  $("d").textContent = days;
+  $("h").textContent = pad(hours);
+  $("m").textContent = pad(mins);
+  $("s").textContent = pad(secs);
+
+  $("line1").innerHTML =
+    `Hace <b id="days">${days}</b> días, una ✈️ y una 📱 decidieron unir sus destinos.`;
+}
+
+render();
+setInterval(render, 1000);
+
+const no = $("btnNo");
+const area = $("btnArea");
+
+function moveNo(){
+  const rect = area.getBoundingClientRect();
+  const b = no.getBoundingClientRect();
+  const maxX = rect.width - b.width;
+  const maxY = rect.height - b.height;
+
+  const x = Math.random() * Math.max(0, maxX);
+  const y = Math.random() * Math.max(0, maxY);
+
+  no.style.position = "absolute";
+  no.style.left = x + "px";
+  no.style.top = y + "px";
+}
+
+no.addEventListener("mouseenter", moveNo);
+no.addEventListener("touchstart", (e)=>{ e.preventDefault(); moveNo(); }, {passive:false});
+
+$("btnYes").addEventListener("click", ()=>{
+  $("result").classList.remove("hidden");
+  no.classList.add("hidden");
+  $("btnYes").disabled = true;
+  $("btnYes").textContent = "😻 SÍÍÍ";
+});
+
+</script>
+
+</body>
+</html>
